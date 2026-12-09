@@ -44,6 +44,7 @@ A collection of 3D-printable models authored as **OpenSCAD source**. STLs are re
 | <img src="fixture-rack/preview.png" width="150"> | [**Fixture rack**](fixture-rack/) | 5×2 storage rack standing three repair fixtures on edge: a heat mat, an RL-605 board holder and a TF5 fixture. Stepped low at the front; every slot walled at both ends so nothing slides out. |
 | <img src="mail-holder/preview.png" width="150"> | [**Oversized mail tray**](mail-holder/) | 265 × 200 × 38 mm tray for the shelf under the mail slot, with OVERSIZED MAIL inlaid in its floor in a second colour so the carrier puts big envelopes there instead of through the slot. |
 | <img src="helping-hands-feet/preview.png" width="150"> | [**Helping-hands plate feet**](helping-hands-feet/) | Two pegged TPU feet that press into a helping-hands plate's foot holes instead of glued-on pads. Peg size chosen from a printed TPU coupon. |
+| <img src="cigarillo-case/preview.png" width="150"> | [**Cigarillo case**](cigarillo-case/) | Pocket cases for five 11.6 × 105 mm cigarillos: a hinged humidor with a 2-way humidity pack behind a snap-in grille in the lid, TPU gasket, M3 screw hinge on heat-set inserts and a front clasp — plus a flat slide-lid case for a night out. |
 Each model lives in its own directory with the parametric `.scad` source, a `README.md` (dimensions, print settings, parameters), and a Blender `preview.png`.
 
 ## Downloading prints
