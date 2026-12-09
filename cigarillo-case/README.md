@@ -2,8 +2,10 @@
 
 ![Cigarillo case](preview.png)
 
-Pocket cases for **five cigarillos**, sized from calipered stock: **11.6 × 105 mm** (five side by side
-measure 58 mm, so the "10 mm" on the box was nominal). Two versions:
+Pocket cases for **five Don Collins Quilambo cigarillos** — designed for them, because no cigarillo
+holder we could find fit. Sized from calipered Quilambos: **11.6 × 105 mm** (five side by side measure
+58 mm, so the "10 mm" on the box was nominal). Anything that size fits; change `cig_d` / `cig_l` for
+other stock. Two versions:
 
 - **Humidor** — hinged flip-top that carries a **2-way humidity pack** (HumiSmart / Boveda) in the lid
   behind a snap-in vented grille, sealed with a TPU gasket and held shut by a front clasp.

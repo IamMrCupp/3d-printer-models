@@ -1,4 +1,4 @@
-// slide_case_common — flat 5-cigarillo case with a dovetail sliding lid that
+// slide_case_common — flat case for 5 Don Collins Quilambo cigarillos with a dovetail sliding lid that
 // clicks shut over a ridge at the open end. No humidity pack (the lid is too
 // thin for one); see humidor_common.scad for that.
 //

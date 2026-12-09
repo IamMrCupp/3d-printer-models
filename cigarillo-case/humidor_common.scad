@@ -1,4 +1,4 @@
-// humidor_common — hinged cigarillo humidor: 5 cigarillos, a 2-way humidity
+// humidor_common — hinged cigarillo humidor for 5 Don Collins Quilambos (11.6 x 105), a 2-way humidity
 // pack in the lid behind a snap-in vented grille, TPU gasket, M3 screw hinge
 // with heat-set inserts, and a front clasp.
 //
