@@ -20,7 +20,12 @@
 // SWABS stand on end, loose. Their length is not on calipers; what is known is
 // that they clear an 81.1 mm span (MEASUREMENTS.md, 2026-09-07).
 //
-// PRINT: both parts floor down, as emitted. No supports.
+// PRINT IN PLACE (caddy_in_place) leaves the caddy's floor OUT under the bin, so
+// the bin prints on the bed inside its own bay. With the floor there, the bin's
+// bottom would be a 190 mm ceiling over a thin gap and would weld to it. The bin
+// then stands on the table: pick the caddy up and the bin stays behind.
+//
+// PRINT: everything floor down, as emitted. No supports.
 //
 // SPDX-License-Identifier: CC-BY-NC-4.0
 // Copyright (c) 2026 Aaron Cupp
@@ -45,6 +50,8 @@ BIN_GAP   = 0.6;  // [0.3:0.1:1.5] per side, bin to pocket
 BIN_WALL  = 1.6;  // [1.2:0.2:3]
 BIN_FLOOR = 1.6;  // [1.2:0.2:3]
 BIN_PROUD = 12;   // [6:1:30] stands above the caddy: the grip
+BIN_CHAMF = 0.6;  // [0.2:0.1:1.2] print-in-place only: the bin's bottom edge steps in,
+                  //   so a squashed first layer can't weld it to the caddy
 
 $fn = 96;
 
@@ -76,17 +83,30 @@ module _rr(w, d, r) { translate([r, r]) offset(r) square([w - 2*r, d - 2*r]); }
 
 // Origin at the FRONT-left outer corner, +y toward the back, so the bottle is
 // back-left seen from the front. (Measuring y from the back mirrors the part.)
-module caddy() difference() {
+module caddy(open_bay = false) difference() {
     linear_extrude(H) _rr(SIDE, SIDE, CORNER);
     translate([0, 0, FLOOR]) linear_extrude(DEPTH + 1) {
         translate([BOTTLE_IN, SIDE - BOTTLE_IN - POCKET]) _rr(POCKET, POCKET, BOTTLE_R);
         translate([SWAB_X, SIDE - WALL - SWAB_D]) _rr(SWAB_W, SWAB_D, IN_R);
         translate([WALL, WALL]) _rr(WASTE_W, WASTE_D, IN_R);
     }
+    if (open_bay) translate([WALL, WALL, -1]) linear_extrude(FLOOR + 2) _rr(WASTE_W, WASTE_D, IN_R);
 }
 
 module waste_bin() difference() {
     linear_extrude(BIN_H) _rr(BIN_W, BIN_D, IN_R - BIN_GAP);
     translate([BIN_WALL, BIN_WALL, BIN_FLOOR]) linear_extrude(BIN_H)
+        _rr(BIN_W - 2*BIN_WALL, BIN_D - 2*BIN_WALL, IN_R - BIN_GAP - BIN_WALL);
+}
+
+// Same bin, standing on the bed, so FLOOR taller to keep the same grip.
+module waste_bin_in_place() translate([WALL + BIN_GAP, WALL + BIN_GAP]) difference() {
+    hull() {
+        translate([BIN_CHAMF, BIN_CHAMF]) linear_extrude(1)
+            _rr(BIN_W - 2*BIN_CHAMF, BIN_D - 2*BIN_CHAMF, IN_R - BIN_GAP - BIN_CHAMF);
+        translate([0, 0, BIN_CHAMF]) linear_extrude(BIN_H + FLOOR - BIN_CHAMF)
+            _rr(BIN_W, BIN_D, IN_R - BIN_GAP);
+    }
+    translate([BIN_WALL, BIN_WALL, BIN_FLOOR]) linear_extrude(BIN_H + FLOOR)
         _rr(BIN_W - 2*BIN_WALL, BIN_D - 2*BIN_WALL, IN_R - BIN_GAP - BIN_WALL);
 }

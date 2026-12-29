@@ -10,8 +10,17 @@ A **square caddy for swabs, alcohol and trash**, the same 197.4 mm footprint and
 
 | Part | File | Size | Print |
 |---|---|---|---|
+| **One-piece** | `caddy_in_place.scad` | 197.4 × 197.4 × 65 mm | ×1 — caddy and bin in one print, no supports |
 | **Caddy** | `caddy.scad` | 197.4 × 197.4 × 53 mm | ×1 — floor down, no supports |
 | **Waste bin** | `waste_bin.scad` | 190.2 × 129.7 × 62 mm | ×1 — floor down, no supports |
+
+Print **either** the one-piece **or** the caddy + waste bin, not both.
+
+## One print or two
+
+The one-piece leaves the caddy's floor out under the bin, so the bin prints on the bed inside its own bay. It's one plate instead of two and about 18% less plastic. The tradeoff: the bin stands on the table, so **it stays behind if you pick the caddy up**. Print the two parts if you carry it around.
+
+Slicing the one-piece: **no brim inside the gap** — outside only — or it welds the bin in. When it's cool, push the bin up from underneath to free it.
 
 ## What goes where
 
