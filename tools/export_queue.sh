@@ -54,6 +54,7 @@ declare -a OVERRIDE=(
   "drybox-splitter-stand:35-drybox-splitter-stand"
   "pcie-rig-enclosure:36-pcie-rig-enclosure"
   "concentrate-caddy:37-concentrate-caddy"
+  "hot-knife-holder:38-hot-knife-holder"
 )
 
 # Models deliberately NOT in the queue. Empty since 2026-11-07: the user wants
